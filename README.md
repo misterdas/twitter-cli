@@ -71,6 +71,22 @@ uv tool upgrade twitter-cli
 
 > **Tip:** Upgrade regularly to avoid unexpected errors from outdated API handling.
 
+### Durable install (survives managed-venv resets)
+
+If `twitter-cli` lives inside a managed "tools store" venv — e.g. Hermes ships a
+digest-pinned, versioned python under `~/.hermes/tools/python-3.14.x+<date>…/`
+and re-provisions it on update, wiping any pip-installed package inside it — the
+normal install will keep "resetting." Install it persistently instead:
+
+```bash
+# creates ~/.venvs/twitter-cli + a self-healing ~/.local/bin/twitter launcher
+bash scripts/durable-install.sh
+```
+
+The launcher repairs itself if the venv is ever lost. Make sure `~/.local/bin`
+is ahead of the managed venv on `PATH` so `twitter` resolves to the durable
+copy. Idempotent — safe to re-run at any time.
+
 Install from source:
 
 ```bash
