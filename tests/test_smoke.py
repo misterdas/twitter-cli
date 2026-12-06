@@ -87,12 +87,7 @@ class TestReadOnly:
 
 @smoke
 class TestCTGatedReads:
-    """Endpoints that 404 without the x-client-transaction-id header.
-
-    These were broken (HTTP 404 on SearchTimeline/Followers/Following/Likes)
-    because the CT bootstrap fetched the stripped root page. They are the
-    live regression guard for the /home+cookie bootstrap.
-    """
+    """Endpoints that 404 without x-client-transaction-id."""
 
     def test_followers(self):
         result, payload = _invoke("followers", "elonmusk", "--max", "3")
