@@ -16,7 +16,7 @@
 # time. The launcher can call it to self-heal.
 set -euo pipefail
 
-FORK="${TWITTER_CLI_FORK:-https://github.com/misterdas/twitter-cli.git}"
+FORK="${TWITTER_CLI_FORK:-git+https://github.com/misterdas/twitter-cli.git}"
 VENV="${TWITTER_CLI_VENV:-$HOME/.venvs/twitter-cli}"
 LAUNCHER="${TWITTER_CLI_LAUNCHER:-$HOME/.local/bin/twitter}"
 SHARE="$HOME/.local/share/twitter-cli"
